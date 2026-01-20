@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anonymous Support Forum</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Anonymous Support Forum</h1>
+
+<form method="POST">
+    <textarea name="message" placeholder="Write anonymously..." required></textarea><br><br>
+    <button type="submit">Post</button>
+</form>
+
+<hr>
+
+<h3>Messages</h3>
+{% for msg in messages %}
+    <div class="message-card">{{ msg }}</div>
+{% endfor %}
+
+</body>
+</html>
